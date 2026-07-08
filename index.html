@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>知识碎片盒</title>
+    <link rel="icon" href="data:," />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#1e8f76" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="composer" aria-label="记录">
+        <header class="brand">
+          <div>
+            <p>Daily Knowledge</p>
+            <h1>知识碎片盒</h1>
+          </div>
+          <div class="date-pill" id="todayPill"></div>
+        </header>
+
+        <form id="noteForm" class="note-form">
+          <input id="noteId" type="hidden" />
+          <label>
+            <span>标题</span>
+            <input id="titleInput" type="text" maxlength="80" placeholder="给这条知识起个名字" />
+          </label>
+          <label>
+            <span>内容</span>
+            <textarea id="bodyInput" rows="9" placeholder="写下刚学到的东西、灵感、概念、链接或一句话"></textarea>
+          </label>
+          <div class="form-row">
+            <label>
+              <span>日期</span>
+              <input id="dateInput" type="date" />
+            </label>
+            <label>
+              <span>时间</span>
+              <input id="timeInput" type="time" />
+            </label>
+          </div>
+          <label>
+            <span>时间标签</span>
+            <select id="timeTagInput">
+              <option value="清晨">清晨</option>
+              <option value="上午">上午</option>
+              <option value="午后">午后</option>
+              <option value="傍晚">傍晚</option>
+              <option value="夜间">夜间</option>
+            </select>
+          </label>
+          <label>
+            <span>标签</span>
+            <input id="tagsInput" type="text" maxlength="120" placeholder="例如：AI, 读书, 工作" />
+          </label>
+          <div class="actions">
+            <button class="primary" type="submit" id="saveBtn">保存记录</button>
+            <button class="ghost" type="button" id="resetBtn">新记录</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="timeline" aria-label="记录列表">
+        <div class="toolbar">
+          <div>
+            <h2>每日归档</h2>
+            <p id="countText">0 条记录</p>
+          </div>
+          <input id="searchInput" type="search" placeholder="搜索标题、内容、标签" />
+        </div>
+        <div class="chips" id="tagChips"></div>
+        <div class="note-list" id="noteList"></div>
+      </section>
+
+      <aside class="exporter" aria-label="导出">
+        <div class="section-title">
+          <h2>导出文字</h2>
+          <button class="ghost small" type="button" id="clearFiltersBtn">重置</button>
+        </div>
+        <div class="filter-grid">
+          <label>
+            <span>开始日期</span>
+            <input id="fromDateInput" type="date" />
+          </label>
+          <label>
+            <span>结束日期</span>
+            <input id="toDateInput" type="date" />
+          </label>
+          <label>
+            <span>时间标签</span>
+            <select id="exportTimeTagInput">
+              <option value="">全部</option>
+              <option value="清晨">清晨</option>
+              <option value="上午">上午</option>
+              <option value="午后">午后</option>
+              <option value="傍晚">傍晚</option>
+              <option value="夜间">夜间</option>
+            </select>
+          </label>
+          <label>
+            <span>普通标签</span>
+            <input id="exportTagInput" type="text" placeholder="输入一个标签" />
+          </label>
+        </div>
+        <textarea id="exportPreview" readonly rows="15"></textarea>
+        <div class="actions split">
+          <button class="primary" type="button" id="downloadBtn">下载 TXT</button>
+          <button class="ghost" type="button" id="copyBtn">复制</button>
+        </div>
+      </aside>
+    </main>
+
+    <script src="./app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./service-worker.js");
+      }
+    </script>
+  </body>
+</html>
